@@ -75,13 +75,14 @@ body{
 /* モバイル調整：さらに大きめでも収まるよう微調整 */
 @media (max-width: 520px){
   .char{ 
-    /* スマホのときはもう少し大きめに */
-    width: clamp(200px, 46vw, 460px);
-    bottom: 12vh;
+    /* スマホでは一回り小さく */
+    width: clamp(150px, 26vw, 360px);
+     bottom: 12vh;
   }
   #window{ margin:.8rem; }
   #textBox{ min-height:5rem; }
 }
+
 
 
 .char-inner { position: relative; width: 100%; height: auto; }
