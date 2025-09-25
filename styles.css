@@ -23,10 +23,12 @@ body{
 /* 立ち絵（大きめ。重なり前提） */
 .char{
   position:absolute; bottom:8vh; transform:translateX(-50%) scale(var(--scale, 1));
-  width:min(40vw, 600px);        /* ★ 大きめ表示 */
+/* 例: 最小220px、理想は画面幅の36%、最大600px */
+ width: clamp(220px, 36vw, 600px);
   filter: drop-shadow(0 16px 28px rgba(0,0,0,.35));
   opacity:1;   /* ← 常時表示にする */
 }
+
 
 /* 初回だけフェードインする用 */
 .char.fresh{
@@ -72,10 +74,15 @@ body{
 
 /* モバイル調整：さらに大きめでも収まるよう微調整 */
 @media (max-width: 520px){
-  .char{ width:min(36vw, 360px); bottom: 12vh; }
+  .char{ 
+    /* スマホのときはもう少し大きめに */
+    width: clamp(200px, 46vw, 460px);
+    bottom: 12vh;
+  }
   #window{ margin:.8rem; }
   #textBox{ min-height:5rem; }
 }
+
 
 .char-inner { position: relative; width: 100%; height: auto; }
 .portrait   {
