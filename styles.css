@@ -1,0 +1,91 @@
+:root{
+  --fg:#111;         /* 文字色（白背景に合わせて濃いめ） */
+  --bg:#ffffff;      /* 背景は真っ白 */
+  --panel:rgba(0,0,0,.75); /* メッセージ窓は濃色で可読性UP */
+}
+
+html, body { height: 100%; }
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto,
+               "Hiragino Kaku Gothic ProN", "游ゴシック体", Meiryo, sans-serif;
+  -webkit-user-select:none; user-select:none;
+  overflow:hidden;
+}
+
+/* レイヤー */
+#game{ position:relative; width:100vw; height:100vh; }
+#bgLayer, #charLayer, #uiLayer{ position:absolute; inset:0; }
+#bgLayer{ z-index:0; }
+#charLayer{ z-index:1; pointer-events:none; }
+#uiLayer{ z-index:2; display:flex; align-items:flex-end; justify-content:flex-end; }
+
+/* 立ち絵（大きめ。重なり前提） */
+.char{
+  position:absolute; bottom:8vh; transform:translateX(-50%) scale(var(--scale, 1));
+  width:min(40vw, 600px);        /* ★ 大きめ表示 */
+  filter: drop-shadow(0 16px 28px rgba(0,0,0,.35));
+  opacity:1;   /* ← 常時表示にする */
+}
+
+/* 初回だけフェードインする用 */
+.char.fresh{
+  opacity:0;
+  animation:fadeIn .25s ease forwards;
+}
+
+
+/* 4人の配置（やや寄せて重なりを出す） */
+.pos-left     { left: 12%; }
+.pos-leftMid  { left: 34%; }
+.pos-rightMid { left: 62%; }
+.pos-right    { left: 88%; }
+
+/* 被り順：中央寄り＞外側（見栄え優先） */
+.pos-left     { z-index: 10; }
+.pos-leftMid  { z-index: 20; }
+.pos-rightMid { z-index: 30; }
+.pos-right    { z-index: 40; }
+
+@keyframes fadeIn{ to{ opacity:1; } }
+
+/* メッセージウィンドウ */
+#window{
+  width:min(1600px, 94vw);
+  margin: 1.2rem;
+  border:1px solid rgba(0,0,0,.2); border-radius:14px;
+  background:var(--panel); color:#fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  overflow:hidden;
+}
+#nameBar{
+  padding:.6rem .9rem; font-weight:700; letter-spacing:.04em;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);
+  min-height:1.2em;
+}
+#textBox{ padding:1rem .9rem 1.2rem; min-height:6rem; line-height:1.9; }
+.caret{ display:inline-block; width:0.6em; border-right:2px solid currentColor;
+        animation:blink 1s step-end infinite; }
+@keyframes blink{ 50%{ opacity:0; } }
+#hint{ opacity:.75; font-size:.9rem; padding:0 .9rem 1rem; }
+
+/* モバイル調整：さらに大きめでも収まるよう微調整 */
+@media (max-width: 520px){
+  .char{ width:min(36vw, 360px); bottom: 12vh; }
+  #window{ margin:.8rem; }
+  #textBox{ min-height:5rem; }
+}
+
+.char-inner { position: relative; width: 100%; height: auto; }
+.portrait   {
+  position: absolute;
+  left: 0; right: 0; bottom: 0; top: auto;  /* ← 足元基準で固定 */
+  width: 100%; height: auto;
+  opacity: 0;
+  transition: opacity .18s linear;
+  backface-visibility: hidden;
+  will-change: opacity;
+}
+.portrait.show,
+.portrait.current { opacity: 1; }
